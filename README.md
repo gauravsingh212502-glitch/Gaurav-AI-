@@ -1,4 +1,4 @@
-GauravAI 
+GauravAI hai 
 जय श्री महाकाल ॐ 🙏 🚩 
 <!DOCTYPE html>
 <html lang="hi">
@@ -45,7 +45,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
   <p class="muted">विषय चुनें और प्रश्नों की संख्या तय करके अभ्यास शुरू करें।</p>
   <div id="categories" class="grid"></div>
   <div class="row" style="margin-top:16px">
-    <div><label for="count" class="muted">प्रश्नों की संख्या</label><select id="count"><option>10</option><option>20</option><option>25</option><option>30</option><option>50</option></select></div>
+    <div><label for="count" class="muted">प्रश्नों की संख्या</label><select id="count"><option>10</option><option>20</option><option>25</option><option>3000+</option><option>50</option></select></div>
     <div><label for="mode" class="muted">प्रश्न क्रम</label><select id="mode"><option value="shuffle">रैंडम</option><option value="normal">सामान्य</option></select></div>
   </div>
   <div class="stats">

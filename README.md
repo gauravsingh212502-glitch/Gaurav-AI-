@@ -1,2 +1,115 @@
 # Gaurav-AI-
 A beautiful GK GS Question quiz by Gaurav 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b55">
+<title>Gaurav AI GK GS Quiz</title>
+<style>
+:root{--navy:#102b55;--blue:#2463eb;--bg:#f3f6fc;--ink:#17243b;--muted:#66748a;--green:#16834a;--red:#c63838}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
+header{background:linear-gradient(125deg,#102b55,#2459a8);color:white;padding:26px 16px 34px;text-align:center}
+header h1{margin:0;font-size:clamp(25px,5vw,38px)}header p{margin:8px 0 0;color:#dce8ff}
+main{width:min(920px,94%);margin:-18px auto 35px}
+.panel{background:white;border-radius:18px;padding:20px;box-shadow:0 8px 28px #1c376515;margin-bottom:16px}
+h2{margin:0 0 14px;font-size:21px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+button,select{font:inherit}button{border:0;border-radius:11px;padding:12px 16px;cursor:pointer;font-weight:650}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf0ff;color:#1748a5}.category{background:#f3f6fc;color:#24344f;border:1px solid #e0e7f2;text-align:left}.category.active{background:#e7efff;border:2px solid var(--blue);color:#1748a5}
+input,select{width:100%;padding:12px;border:1px solid #d7dfeb;border-radius:10px;background:white;color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:#f5f8ff;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--navy)}
+#quiz,#result{display:none}.topline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;margin-bottom:12px}
+.bar{height:8px;background:#e8edf5;border-radius:20px;overflow:hidden;margin-bottom:18px}.bar span{display:block;height:100%;background:var(--blue);width:0;transition:.2s}
+.question{font-size:20px;font-weight:700;line-height:1.55;margin:12px 0 18px}
+.option{display:block;width:100%;text-align:left;background:#f7f9fd;border:1.5px solid #dce4f0;margin:9px 0;color:var(--ink);font-weight:550}
+.option:disabled{cursor:default;opacity:1}.option.correct{border-color:var(--green);background:#eaf8f0;color:#11663a}.option.wrong{border-color:var(--red);background:#fff0f0;color:#a32626}
+.feedback{display:none;padding:12px;border-radius:10px;background:#f1f5fb;margin-top:12px;line-height:1.5}
+.actions{display:flex;gap:10px;margin-top:18px}.actions button{flex:1}
+.result-score{font-size:44px;font-weight:800;color:var(--blue);text-align:center}
+.review-item{padding:12px 0;border-bottom:1px solid #e8edf5}.review-item:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
+@media(max-width:520px){.panel{padding:16px}.question{font-size:18px}.actions{flex-direction:column}.stats{gap:6px}.stat{padding:9px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 Gaurav AI 🙏ॐ जय श्री महाकाल ॐ 🙏🚩</h1>
+  <p>रोज़ अभ्यास करो • अपना स्कोर बढ़ाओ • सफलता की ओर बढ़ो</p>
+</header>
+<main>
+<section id="home" class="panel">
+  <h2>अपना क्विज़ चुनें</h2>
+  <p class="muted">विषय चुनें और प्रश्नों की संख्या तय करके अभ्यास शुरू करें।</p>
+  <div id="categories" class="grid"></div>
+  <div class="row" style="margin-top:16px">
+    <div><label for="count" class="muted">प्रश्नों की संख्या</label><select id="count"><option>10</option><option>20</option><option>25</option><option>30</option><option>50</option></select></div>
+    <div><label for="mode" class="muted">प्रश्न क्रम</label><select id="mode"><option value="shuffle">रैंडम</option><option value="normal">सामान्य</option></select></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="totalQ">10000+</b><span class="muted">कुल उपलब्ध प्रश्न</span></div>
+    <div class="stat"><b>8</b><span class="muted">विषय</span></div>
+    <div class="stat"><b>4</b><span class="muted">विकल्प प्रति प्रश्न</span></div>
+  </div>
+  <button class="primary" style="width:100%" onclick="startQuiz()">क्विज़ शुरू करें 🚀</button>
+  <p class="muted" style="margin-bottom:0;margin-top:12px">इस संस्करण में 1000 अभ्यास प्रश्न शामिल हैं। प्रश्न विषय के अनुसार चुनें और रैंडम मोड में अभ्यास करें।</p>
+</section>
+
+<section id="quiz" class="panel">
+  <div class="topline"><span id="progressText">प्रश्न 1/10</span><span id="scoreText">स्कोर: 0</span></div>
+  <div class="bar"><span id="progressBar"></span></div>
+  <div class="muted" id="subjectLabel"></div>
+  <div class="question" id="questionText"></div>
+  <div id="options"></div>
+  <div id="feedback" class="feedback"></div>
+  <div class="actions"><button class="secondary" onclick="quitQuiz()">क्विज़ छोड़ें</button><button id="nextBtn" class="primary" onclick="nextQuestion()" disabled>अगला प्रश्न →</button></div>
+</section>
+
+<section id="result" class="panel">
+  <h2 style="text-align:center">क्विज़ पूरा हुआ! 🎉</h2>
+  <div class="result-score" id="finalScore">0/10</div>
+  <p id="resultMessage" style="text-align:center"></p>
+  <div class="stats">
+    <div class="stat"><b id="correctCount">0</b><span class="muted">सही</span></div>
+    <div class="stat"><b id="wrongCount">0</b><span class="muted">गलत</span></div>
+    <div class="stat"><b id="percent">0%</b><span class="muted">प्रतिशत</span></div>
+  </div>
+  <h2>उत्तर की समीक्षा</h2>
+  <div id="review"></div>
+  <button class="primary" style="width:100%;margin-top:16px" onclick="goHome()">फिर से अभ्यास करें</button>
+</section>
+<footer>© <span id="year"></span> Gaurav AI GK GS Quiz • अभ्यास ही सफलता की कुंजी है</footer>
+</main>
+<script>
+// नया प्रश्न जोड़ने का फॉर्मेट:
+// {category:"इतिहास", q:"प्रश्न?", options:["विकल्प A","विकल्प B","विकल्प C","विकल्प D"], answer:0, explanation:"सही उत्तर का छोटा कारण।"}
+
+const QUESTIONS = [
+{category:"इतिहास",q:"भारत का प्रथम स्वतंत्रता संग्राम किस वर्ष हुआ?",options:["1757","1857","1885","1942"],answer:1,explanation:"1857 में व्यापक विद्रोह हुआ, जिसे प्रथम स्वतंत्रता संग्राम कहा जाता है।"},
+{category:"इतिहास",q:"भारतीय राष्ट्रीय कांग्रेस की स्थापना किस वर्ष हुई?",options:["1885","1905","1919","1920"],answer:0,explanation:"भारतीय राष्ट्रीय कांग्रेस की स्थापना 1885 में हुई थी।"},
+{category:"इतिहास",q:"सम्राट अशोक किस वंश से संबंधित थे?",options:["गुप्त","मौर्य","कुषाण","चोल"],answer:1,explanation:"अशोक मौर्य वंश के प्रमुख सम्राट थे।"},
+{category:"इतिहास",q:"दांडी मार्च किस आंदोलन से संबंधित था?",options:["भारत छोड़ो","असहयोग","नमक सत्याग्रह","स्वदेशी"],answer:2,explanation:"1930 का दांडी मार्च नमक कानून के विरोध में नमक सत्याग्रह का हिस्सा था।"},
+{category:"इतिहास",q:"‘गीतांजलि’ के लेखक कौन हैं?",options:["बंकिमचंद्र चट्टोपाध्याय","रवीन्द्रनाथ टैगोर","मुंशी प्रेमचंद","सरोजिनी नायडू"],answer:1,explanation:"‘गीतांजलि’ रवीन्द्रनाथ टैगोर की प्रसिद्ध कृति है।"},
+{category:"भूगोल",q:"भारत की सबसे लंबी नदी कौन-सी है जो पूरी तरह भारत में बहती है?",options:["गंगा","गोदावरी","ब्रह्मपुत्र","नर्मदा"],answer:1,explanation:"गोदावरी भारत में पूरी तरह बहने वाली सबसे लंबी नदी है।"},
+{category:"भूगोल",q:"भारत का मानक समय किस देशांतर पर आधारित है?",options:["68°7′ पूर्व","75° पूर्व","82°30′ पूर्व","90° पूर्व"],answer:2,explanation:"भारत का मानक समय 82°30′ पूर्व देशांतर पर आधारित है।"},
+{category:"भूगोल",q:"काजीरंगा राष्ट्रीय उद्यान किस राज्य में है?",options:["असम","गुजरात","राजस्थान","केरल"],answer:0,explanation:"काजीरंगा राष्ट्रीय उद्यान असम में स्थित है।"},
+{category:"भूगोल",q:"भारत में सबसे अधिक वर्षा वाला स्थान मौसिनराम किस राज्य में है?",options:["मेघालय","सिक्किम","असम","त्रिपुरा"],answer:0,explanation:"मौसिनराम मेघालय के पूर्वी खासी हिल्स क्षेत्र में है।"},
+{category:"भूगोल",q:"थार मरुस्थल मुख्यतः किस राज्य में स्थित है?",options:["मध्य प्रदेश","राजस्थान","हरियाणा","पंजाब"],answer:1,explanation:"थार मरुस्थल का अधिकांश भाग राजस्थान में है।"},
+{category:"संविधान",q:"भारतीय संविधान कब लागू हुआ?",options:["15 अगस्त 1947","26 नवंबर 1949","26 जनवरी 1950","2 अक्टूबर 1950"],answer:2,explanation:"भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।"},
+{category:"संविधान",q:"संविधान सभा की प्रारूप समिति के अध्यक्ष कौन थे?",options:["डॉ. राजेंद्र प्रसाद","डॉ. बी.आर. आंबेडकर","जवाहरलाल नेहरू","सरदार पटेल"],answer:1,explanation:"प्रारूप समिति के अध्यक्ष डॉ. भीमराव आंबेडकर थे।"},
+{category:"संविधान",q:"मौलिक अधिकार संविधान के किस भाग में हैं?",options:["भाग I","भाग II","भाग III","भाग IV"],answer:2,explanation:"मौलिक अधिकार संविधान के भाग III में दिए गए हैं।"},
+{category:"संविधान",q:"भारत में राष्ट्रपति का कार्यकाल कितने वर्ष का होता है?",options:["4 वर्ष","5 वर्ष","6 वर्ष","7 वर्ष"],answer:1,explanation:"राष्ट्रपति का सामान्य कार्यकाल पाँच वर्ष होता है।"},
+{category:"संविधान",q:"लोकसभा का सामान्य कार्यकाल कितना होता है?",options:["4 वर्ष","5 वर्ष","6 वर्ष","स्थायी"],answer:1,explanation:"लोकसभा का सामान्य कार्यकाल पाँच वर्ष है, जब तक पहले भंग न हो।"},
+{category:"विज्ञान",q:"मानव शरीर में रक्त को छानने का मुख्य कार्य कौन करता है?",options:["हृदय","फेफड़े","गुर्दे","आमाशय"],answer:2,explanation:"गुर्दे रक्त से अपशिष्ट पदार्थ छानकर मूत्र बनाते हैं।"},
+{category:"विज्ञान",q:"पानी का रासायनिक सूत्र क्या है?",options:["CO₂","H₂O","O₂","NaCl"],answer:1,explanation:"पानी के एक अणु में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होता है।"},
+{category:"विज्ञान",q:"प्रकाश संश्लेषण में पौधे मुख्यतः कौन-सी गैस ग्रहण करते हैं?",options:["ऑक्सीजन","नाइट्रोजन","कार्बन डाइऑक्साइड","हाइड्रोजन"],answer:2,explanation:"प्रकाश संश्लेषण के दौरान पौधे कार्बन डाइऑक्साइड ग्रहण करते हैं।"},
+{category:"विज्ञान",q:"विटामिन C की कमी से कौन-सा रोग होता है?",options:["रिकेट्स","स्कर्वी","बेरी-बेरी","रतौंधी"],answer:1,explanation:"विटामिन C की कमी से स्कर्वी रोग होता है।"},
+{category:"विज्ञान",q:"बल की SI इकाई क्या है?",options:["जूल","वाट","न्यूटन","पास्कल"],answer:2,explanation:"बल की SI इकाई न्यूटन है।"},
+{category:"खेल",q:"ओलंपिक ध्वज में कितने छल्ले होते हैं?",options:["चार","पाँच","छह","सात"],answer:1,explanation:"ओलंपिक ध्वज पर पाँच जुड़े हुए छल्ले होते हैं।"},
+{category:"खेल",q:"क्रिकेट में एक ओवर में कितनी वैध गेंदें होती हैं?",options:["5","6","8","10"],answer:1,explanation:"मानक क्रिकेट में एक ओवर में छह वैध गेंदें होती हैं।"},
+{category:"खेल",q:"फीफा विश्व कप किस खेल से संबंधित है?",options:["हॉकी","क्रिकेट","फुटबॉल","टेनिस"],answer:2,explanation:"फीफा विश्व कप फुटबॉल की अंतरराष्ट्रीय प्रतियोगिता है।"},
+{category:"कंप्यूटर",q:"CPU का पूरा नाम क्या है?",options:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],answer:0,explanation:"CPU का पूरा नाम Central Processing Unit है।"},
+{category:"कंप्यूटर",q:"कंप्यूटर में डेटा की सबसे छोटी इकाई क्या है?",options:["बाइट","बिट","किलोबाइट","मेगाबाइट"],answer:1,explanation:"बिट कंप्यूटर डेटा की सबसे छोटी इकाई है।"},
+{category:"कंप्यूटर",q:"WWW का पूरा नाम क्या है?",options:["World Wide Web","World Web Window","Wide World 

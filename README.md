@@ -49,7 +49,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
     <div><label for="mode" class="muted">प्रश्न क्रम</label><select id="mode"><option value="shuffle">रैंडम</option><option value="normal">सामान्य</option></select></div>
   </div>
   <div class="stats">
-    <div class="stat"><b id="totalQ">3000</b><span class="muted">कुल उपलब्ध प्रश्न</span></div>
+    <div class="stat"><b id="totalQ">3000+</b><span class="muted">कुल उपलब्ध प्रश्न</span></div>
     <div class="stat"><b>8</b><span class="muted">विषय</span></div>
     <div class="stat"><b>4</b><span class="muted">विकल्प प्रति प्रश्न</span></div>
   </div>

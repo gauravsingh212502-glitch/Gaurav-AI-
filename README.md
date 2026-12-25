@@ -1,5 +1,5 @@
-# Gaurav-AI-
-A beautiful GK GS Question quiz by Gaurav 
+GauravAI 
+जय श्री महाकाल ॐ 🙏 🚩 
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -36,7 +36,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
 </head>
 <body>
 <header>
-  <h1>📚 Gaurav AI 🙏ॐ जय श्री महाकाल ॐ 🙏🚩</h1>
+  <h1>📚 Gaurav AI GK GS Quiz</h1>
   <p>रोज़ अभ्यास करो • अपना स्कोर बढ़ाओ • सफलता की ओर बढ़ो</p>
 </header>
 <main>
@@ -49,12 +49,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
     <div><label for="mode" class="muted">प्रश्न क्रम</label><select id="mode"><option value="shuffle">रैंडम</option><option value="normal">सामान्य</option></select></div>
   </div>
   <div class="stats">
-    <div class="stat"><b id="totalQ">10000+</b><span class="muted">कुल उपलब्ध प्रश्न</span></div>
+    <div class="stat"><b id="totalQ">30</b><span class="muted">कुल उपलब्ध प्रश्न</span></div>
     <div class="stat"><b>8</b><span class="muted">विषय</span></div>
     <div class="stat"><b>4</b><span class="muted">विकल्प प्रति प्रश्न</span></div>
   </div>
   <button class="primary" style="width:100%" onclick="startQuiz()">क्विज़ शुरू करें 🚀</button>
-  <p class="muted" style="margin-bottom:0;margin-top:12px">इस संस्करण में 1000 अभ्यास प्रश्न शामिल हैं। प्रश्न विषय के अनुसार चुनें और रैंडम मोड में अभ्यास करें।</p>
+  <p class="muted" style="margin-bottom:0;margin-top:12px">नोट: इस शुरुआती संस्करण में 30 मौलिक अभ्यास प्रश्न हैं। नीचे दिए गए QUESTIONS बैंक में इसी फॉर्मेट से प्रश्न जोड़कर इसे 1000+ तक बढ़ाया जा सकता है।</p>
 </section>
 
 <section id="quiz" class="panel">
@@ -112,4 +112,63 @@ const QUESTIONS = [
 {category:"खेल",q:"फीफा विश्व कप किस खेल से संबंधित है?",options:["हॉकी","क्रिकेट","फुटबॉल","टेनिस"],answer:2,explanation:"फीफा विश्व कप फुटबॉल की अंतरराष्ट्रीय प्रतियोगिता है।"},
 {category:"कंप्यूटर",q:"CPU का पूरा नाम क्या है?",options:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],answer:0,explanation:"CPU का पूरा नाम Central Processing Unit है।"},
 {category:"कंप्यूटर",q:"कंप्यूटर में डेटा की सबसे छोटी इकाई क्या है?",options:["बाइट","बिट","किलोबाइट","मेगाबाइट"],answer:1,explanation:"बिट कंप्यूटर डेटा की सबसे छोटी इकाई है।"},
-{category:"कंप्यूटर",q:"WWW का पूरा नाम क्या है?",options:["World Wide Web","World Web Window","Wide World 
+{category:"कंप्यूटर",q:"WWW का पूरा नाम क्या है?",options:["World Wide Web","World Web Window","Wide World Work","Web World Wide"],answer:0,explanation:"WWW का अर्थ World Wide Web है।"},
+{category:"अर्थव्यवस्था",q:"भारतीय रिजर्व बैंक की स्थापना किस वर्ष हुई?",options:["1935","1947","1949","1950"],answer:0,explanation:"भारतीय रिजर्व बैंक ने 1 अप्रैल 1935 को कार्य शुरू किया।"},
+{category:"अर्थव्यवस्था",q:"भारत में GST कब लागू हुआ?",options:["1 जनवरी 2016","1 जुलाई 2017","1 अप्रैल 2018","15 अगस्त 2017"],answer:1,explanation:"भारत में वस्तु एवं सेवा कर 1 जुलाई 2017 से लागू हुआ।"},
+{category:"सामान्य ज्ञान",q:"भारत का राष्ट्रीय जलीय जीव कौन-सा है?",options:["नीली व्हेल","गंगा नदी डॉल्फिन","मगरमच्छ","कछुआ"],answer:1,explanation:"गंगा नदी डॉल्फिन भारत का राष्ट्रीय जलीय जीव है।"},
+{category:"सामान्य ज्ञान",q:"भारत का राष्ट्रीय गीत ‘वंदे मातरम्’ किसने लिखा?",options:["रवीन्द्रनाथ टैगोर","बंकिमचंद्र चट्टोपाध्याय","महात्मा गांधी","सुभाषचंद्र बोस"],answer:1,explanation:"‘वंदे मातरम्’ की रचना बंकिमचंद्र चट्टोपाध्याय ने की थी।"}
+];
+
+const CATEGORIES=["सभी विषय","इतिहास","भूगोल","संविधान","विज्ञान","खेल","कंप्यूटर","अर्थव्यवस्था","सामान्य ज्ञान"];
+let selectedCategory="सभी विषय",quiz=[],index=0,score=0,answered=false,userAnswers=[];
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("totalQ").textContent=QUESTIONS.length;
+function renderCategories(){
+ const box=document.getElementById("categories");box.innerHTML="";
+ CATEGORIES.forEach(c=>{const b=document.createElement("button");b.className="category"+(c===selectedCategory?" active":"");b.textContent=c;b.onclick=()=>{selectedCategory=c;renderCategories()};box.appendChild(b)});
+}
+renderCategories();
+function startQuiz(){
+ let pool=selectedCategory==="सभी विषय"?[...QUESTIONS]:QUESTIONS.filter(q=>q.category===selectedCategory);
+ if(!pool.length){alert("इस विषय में अभी प्रश्न उपलब्ध नहीं हैं।");return}
+ if(document.getElementById("mode").value==="shuffle")pool.sort(()=>Math.random()-.5);
+ const n=Math.min(Number(document.getElementById("count").value),pool.length);
+ quiz=pool.slice(0,n);index=0;score=0;userAnswers=[];answered=false;
+ document.getElementById("home").style.display="none";document.getElementById("result").style.display="none";document.getElementById("quiz").style.display="block";showQuestion();
+}
+function showQuestion(){
+ const q=quiz[index];answered=false;
+ document.getElementById("progressText").textContent=`प्रश्न ${index+1}/${quiz.length}`;
+ document.getElementById("scoreText").textContent=`स्कोर: ${score}`;
+ document.getElementById("progressBar").style.width=`${index/quiz.length*100}%`;
+ document.getElementById("subjectLabel").textContent="विषय: "+q.category;
+ document.getElementById("questionText").textContent=q.q;
+ document.getElementById("feedback").style.display="none";
+ document.getElementById("nextBtn").disabled=true;
+ document.getElementById("nextBtn").textContent=index===quiz.length-1?"रिजल्ट देखें":"अगला प्रश्न →";
+ const opts=document.getElementById("options");opts.innerHTML="";
+ q.options.forEach((o,i)=>{const b=document.createElement("button");b.className="option";b.textContent=["A","B","C","D"][i]+". "+o;b.onclick=()=>chooseAnswer(i);opts.appendChild(b)});
+}
+function chooseAnswer(choice){
+ if(answered)return;answered=true;const q=quiz[index],buttons=[...document.querySelectorAll(".option")];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});
+ const ok=choice===q.answer;if(ok)score++;
+ userAnswers.push({choice,correct:q.answer,ok});
+ const f=document.getElementById("feedback");f.style.display="block";f.textContent=(ok?"✅ सही जवाब! ":"❌ सही उत्तर: "+q.options[q.answer]+". ")+q.explanation;
+ document.getElementById("scoreText").textContent=`स्कोर: ${score}`;document.getElementById("nextBtn").disabled=false;
+}
+function nextQuestion(){if(!answered)return;if(index<quiz.length-1){index++;showQuestion()}else showResult()}
+function showResult(){
+ document.getElementById("quiz").style.display="none";document.getElementById("result").style.display="block";
+ const total=quiz.length,wrong=total-score,pct=Math.round(score/total*100);
+ document.getElementById("finalScore").textContent=`${score}/${total}`;
+ document.getElementById("correctCount").textContent=score;document.getElementById("wrongCount").textContent=wrong;document.getElementById("percent").textContent=pct+"%";
+ document.getElementById("resultMessage").textContent=pct>=80?"शानदार! आपकी तैयारी अच्छी चल रही है।":pct>=50?"अच्छा प्रयास! नियमित अभ्यास जारी रखें।":"कोई बात नहीं, गलतियों से सीखकर फिर कोशिश करें।";
+ const r=document.getElementById("review");r.innerHTML="";
+ quiz.forEach((q,i)=>{const a=userAnswers[i];const d=document.createElement("div");d.className="review-item";const h=document.createElement("b");h.textContent=`${i+1}. ${q.q}`;const p=document.createElement("p");p.className="muted";p.textContent=`आपका उत्तर: ${q.options[a.choice]} | सही उत्तर: ${q.options[q.answer]}`;const e=document.createElement("p");e.textContent=q.explanation;d.append(h,p,e);r.appendChild(d)});
+}
+function quitQuiz(){if(confirm("क्या आप क्विज़ छोड़ना चाहते हैं?"))goHome()}
+function goHome(){document.getElementById("home").style.display="block";document.getElementById("quiz").style.display="none";document.getElementById("result").style.display="none"}
+</script>
+</body>
+</html>

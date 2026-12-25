@@ -49,12 +49,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
     <div><label for="mode" class="muted">प्रश्न क्रम</label><select id="mode"><option value="shuffle">रैंडम</option><option value="normal">सामान्य</option></select></div>
   </div>
   <div class="stats">
-    <div class="stat"><b id="totalQ">30</b><span class="muted">कुल उपलब्ध प्रश्न</span></div>
+    <div class="stat"><b id="totalQ">3000</b><span class="muted">कुल उपलब्ध प्रश्न</span></div>
     <div class="stat"><b>8</b><span class="muted">विषय</span></div>
     <div class="stat"><b>4</b><span class="muted">विकल्प प्रति प्रश्न</span></div>
   </div>
   <button class="primary" style="width:100%" onclick="startQuiz()">क्विज़ शुरू करें 🚀</button>
-  <p class="muted" style="margin-bottom:0;margin-top:12px">नोट: इस शुरुआती संस्करण में 30 मौलिक अभ्यास प्रश्न हैं। नीचे दिए गए QUESTIONS बैंक में इसी फॉर्मेट से प्रश्न जोड़कर इसे 1000+ तक बढ़ाया जा सकता है।</p>
+  <p class="muted" style="margin-bottom:0;margin-top:12px">नोट: इस शुरुआती संस्करण में 3000+ मौलिक अभ्यास प्रश्न हैं। नीचे दिए गए QUESTIONS बैंक में इसी फॉर्मेट से प्रश्न जोड़कर इसे 1000+ तक बढ़ाया जा सकता है।</p>
 </section>
 
 <section id="quiz" class="panel">

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b18">
 <title>Gaurav Motivations | Dream Big, Achieve More</title>
-<style>
+<style> 
 :root{--bg:#070b18;--panel:#111a2d;--panel2:#0d1425;--gold:#ffc928;--gold2:#ff9d00;--text:#f7f8ff;--muted:#aab4ca;--line:#2a3854;--green:#6ee7a0}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3158 0,#070b18 55%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
 header{position:sticky;top:0;z-index:10;background:#080d1aee;backdrop-filter:blur(14px);border-bottom:1px solid #293750}
@@ -36,7 +36,7 @@ nav a{color:var(--muted);text-decoration:none;margin:0 7px;font-size:14px}nav a:
 <main class="wrap" id="home">
 <section class="hero">
  <div><div class="tag">Believe in yourself • Keep moving</div><h1>आज की मेहनत,<br><span>कल की पहचान।</span></h1>
- <p>बड़े सपने देखो, छोटे कदमों से शुरुआत करो और हर दिन खुद का बेहतर रूप बनो। आपकी सफलता की यात्रा आज से शुरू होती है।</p>
+ <p>बड़े सपने देखो, छोटे कदमों से शुरुआत करो और हर दिन खुद का बेहतर रूप बनो। आपकी सफलता की यात्रा आज से शुरू होती है।ॐ जय श्री महाकालॐ🙏🚩</p>
  <button class="btn" onclick="document.querySelector('#quotes').scrollIntoView()">अपनी Motivation शुरू करो ↗</button></div>
 </section>
 <section class="stats">

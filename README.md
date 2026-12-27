@@ -3,111 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b55">
-<title>Gaurav AI GK GS Quiz ॐ जय श्री महाकाल 🙏🚩 </title>
+<meta name="theme-color" content="#070b18">
+<title>Gaurav Motivations | Dream Big, Achieve More</title>
 <style>
-:root{--navy:#102b55;--blue:#2463eb;--bg:#f3f6fc;--ink:#17243b;--muted:#66748a;--green:#16834a;--red:#c63838}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
-header{background:linear-gradient(125deg,#102b55,#2459a8);color:white;padding:26px 16px 34px;text-align:center}
-header h1{margin:0;font-size:clamp(25px,5vw,38px)}header p{margin:8px 0 0;color:#dce8ff}
-main{width:min(920px,94%);margin:-18px auto 35px}
-.panel{background:white;border-radius:18px;padding:20px;box-shadow:0 8px 28px #1c376515;margin-bottom:16px}
-h2{margin:0 0 14px;font-size:21px}.muted{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-button,select{font:inherit}button{border:0;border-radius:11px;padding:12px 16px;cursor:pointer;font-weight:650}
-.primary{background:var(--blue);color:white}.secondary{background:#eaf0ff;color:#1748a5}.category{background:#f3f6fc;color:#24344f;border:1px solid #e0e7f2;text-align:left}.category.active{background:#e7efff;border:2px solid var(--blue);color:#1748a5}
-input,select{width:100%;padding:12px;border:1px solid #d7dfeb;border-radius:10px;background:white;color:var(--ink)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:#f5f8ff;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--navy)}
-#quiz,#result{display:none}.topline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;margin-bottom:12px}
-.bar{height:8px;background:#e8edf5;border-radius:20px;overflow:hidden;margin-bottom:18px}.bar span{display:block;height:100%;background:var(--blue);width:0;transition:.2s}
-.question{font-size:20px;font-weight:700;line-height:1.55;margin:12px 0 18px}
-.option{display:block;width:100%;text-align:left;background:#f7f9fd;border:1.5px solid #dce4f0;margin:9px 0;color:var(--ink);font-weight:550}
-.option:disabled{cursor:default;opacity:1}.option.correct{border-color:var(--green);background:#eaf8f0;color:#11663a}.option.wrong{border-color:var(--red);background:#fff0f0;color:#a32626}
-.feedback{display:none;padding:12px;border-radius:10px;background:#f1f5fb;margin-top:12px;line-height:1.5}
-.actions{display:flex;gap:10px;margin-top:18px}.actions button{flex:1}
-.result-score{font-size:44px;font-weight:800;color:var(--blue);text-align:center}
-.review-item{padding:12px 0;border-bottom:1px solid #e8edf5}.review-item:last-child{border:0}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
-@media(max-width:520px){.panel{padding:16px}.question{font-size:18px}.actions{flex-direction:column}.stats{gap:6px}.stat{padding:9px}}
+:root{--bg:#070b18;--panel:#111a2d;--panel2:#0d1425;--gold:#ffc928;--gold2:#ff9d00;--text:#f7f8ff;--muted:#aab4ca;--line:#2a3854;--green:#6ee7a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3158 0,#070b18 55%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{position:sticky;top:0;z-index:10;background:#080d1aee;backdrop-filter:blur(14px);border-bottom:1px solid #293750}
+nav{max-width:1200px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(19px,3vw,28px);letter-spacing:-.8px}.brand strong{color:var(--gold)}.logo{width:43px;height:43px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:25px;box-shadow:0 0 18px #ffc92844}
+nav a{color:var(--muted);text-decoration:none;margin:0 7px;font-size:14px}nav a:hover{color:var(--gold)}
+.wrap{max-width:1200px;margin:auto;padding:20px 18px}
+.hero{min-height:350px;border:1px solid #35445f;border-radius:25px;overflow:hidden;position:relative;display:flex;align-items:center;padding:clamp(24px,6vw,65px);background:linear-gradient(90deg,#07101ff5 0%,#07101fdc 48%,#07101f35 100%),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero h1{font-size:clamp(36px,7vw,68px);line-height:1.04;margin:0 0 12px;max-width:680px}.hero h1 span{color:var(--gold)}.hero p{font-size:clamp(15px,2vw,19px);color:#e1e8f5;max-width:570px;line-height:1.7}.tag{color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.btn{border:0;border-radius:999px;background:linear-gradient(100deg,var(--gold),var(--gold2));color:#17120a;font-weight:800;padding:12px 19px;cursor:pointer;font-size:14px}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:#1b2941;color:#fff;border:1px solid #40516d}.btn.small{padding:8px 12px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.panel{background:linear-gradient(145deg,#131f35,#0c1424);border:1px solid var(--line);border-radius:18px;padding:18px}.stat{text-align:center}.stat b{display:block;color:var(--gold);font-size:25px}.stat span{color:var(--muted);font-size:13px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px;flex-wrap:wrap}.section-title h2{margin:0;font-size:25px}.section-title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.daily{background:linear-gradient(120deg,#31250a,#171c2b 65%);border:1px solid #86671b;border-radius:20px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:18px}.daily blockquote{font-size:clamp(18px,3vw,25px);font-weight:750;line-height:1.55;margin:10px 0}.daily small{color:#e7c76c}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.search{flex:1;min-width:190px;background:#0c1424;color:white;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;outline:none}.search:focus{border-color:var(--gold)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}.chip{background:#111c30;border:1px solid #2d3d59;color:#dbe4f5;padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13px}.chip.active,.chip:hover{background:#ffc928;color:#15110a;border-color:#ffc928;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.quote{background:linear-gradient(145deg,#121e33,#0c1423);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;min-height:180px}.quote-top{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:12px}.quote p{font-size:16px;line-height:1.65;flex:1;margin:14px 0}.quote-actions{display:flex;gap:8px;flex-wrap:wrap}.iconbtn{background:#1b2941;color:#eaf0fc;border:1px solid #354762;border-radius:9px;padding:7px 10px;cursor:pointer;font-size:12px}.iconbtn:hover{border-color:var(--gold);color:var(--gold)}.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+.about{line-height:1.8;color:#c8d2e4}.footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:40px;padding:25px 15px;font-size:13px}.footer b{color:var(--gold)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e9bd32;color:#17120a;padding:10px 17px;border-radius:99px;font-weight:800;display:none;z-index:20}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}nav .links{width:100%;display:flex;justify-content:center;flex-wrap:wrap}.hero{min-height:310px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.daily{align-items:flex-start;flex-direction:column}.hero{min-height:360px}.wrap{padding:15px 12px}.brand{font-size:20px}}
 </style>
 </head>
 <body>
-<header>
-  <h1>📚 Gaurav AI GK GS Quiz</h1>
-  <p>रोज़ अभ्यास करो • अपना स्कोर बढ़ाओ • सफलता की ओर बढ़ो</p>
-</header>
-<main>
-<section id="home" class="panel">
-  <h2>अपना क्विज़ चुनें</h2>
-  <p class="muted">विषय चुनें और प्रश्नों की संख्या तय करके अभ्यास शुरू करें।</p>
-  <div id="categories" class="grid"></div>
-  <div class="row" style="margin-top:16px">
-    <div><label for="count" class="muted">प्रश्नों की संख्या</label><select id="count"><option>10</option><option>20</option><option>25</option><option>30</option><option>50</option></select></div>
-    <div><label for="mode" class="muted">प्रश्न क्रम</label><select id="mode"><option value="shuffle">रैंडम</option><option value="normal">सामान्य</option></select></div>
-  </div>
-  <div class="stats">
-    <div class="stat"><b id="totalQ">30</b><span class="muted">कुल उपलब्ध प्रश्न</span></div>
-    <div class="stat"><b>8</b><span class="muted">विषय</span></div>
-    <div class="stat"><b>4</b><span class="muted">विकल्प प्रति प्रश्न</span></div>
-  </div>
-  <button class="primary" style="width:100%" onclick="startQuiz()">क्विज़ शुरू करें 🚀</button>
-  <p class="muted" style="margin-bottom:0;margin-top:12px">इस संस्करण में 1000 अभ्यास प्रश्न शामिल हैं। प्रश्न विषय के अनुसार चुनें और रैंडम मोड में अभ्यास करें।</p>
+<header><nav>
+  <div class="brand"><div class="logo">✦</div><div>GAURAV <strong>MOTIVATIONS</strong><div style="font-size:10px;color:#aab4ca;letter-spacing:1.4px">DREAM BIG • ACHIEVE MORE</div></div></div>
+  <div class="links"><a href="#home">Home</a><a href="#quotes">Motivation</a><a href="#daily">Daily Quote</a><a href="#about">About</a></div>
+</nav></header>
+<main class="wrap" id="home">
+<section class="hero">
+ <div><div class="tag">Believe in yourself • Keep moving</div><h1>आज की मेहनत,<br><span>कल की पहचान।</span></h1>
+ <p>बड़े सपने देखो, छोटे कदमों से शुरुआत करो और हर दिन खुद का बेहतर रूप बनो। आपकी सफलता की यात्रा आज से शुरू होती है।</p>
+ <button class="btn" onclick="document.querySelector('#quotes').scrollIntoView()">अपनी Motivation शुरू करो ↗</button></div>
 </section>
-
-<section id="quiz" class="panel">
-  <div class="topline"><span id="progressText">प्रश्न 1/10</span><span id="scoreText">स्कोर: 0</span></div>
-  <div class="bar"><span id="progressBar"></span></div>
-  <div class="muted" id="subjectLabel"></div>
-  <div class="question" id="questionText"></div>
-  <div id="options"></div>
-  <div id="feedback" class="feedback"></div>
-  <div class="actions"><button class="secondary" onclick="quitQuiz()">क्विज़ छोड़ें</button><button id="nextBtn" class="primary" onclick="nextQuestion()" disabled>अगला प्रश्न →</button></div>
+<section class="stats">
+ <div class="stat"><b>500+</b><span>Motivational Thoughts</span></div><div class="stat"><b>हर दिन</b><span>नई प्रेरणा</span></div><div class="stat"><b>∞</b><span>सीखने के मौके</span></div>
 </section>
-
-<section id="result" class="panel">
-  <h2 style="text-align:center">क्विज़ पूरा हुआ! 🎉</h2>
-  <div class="result-score" id="finalScore">0/10</div>
-  <p id="resultMessage" style="text-align:center"></p>
-  <div class="stats">
-    <div class="stat"><b id="correctCount">0</b><span class="muted">सही</span></div>
-    <div class="stat"><b id="wrongCount">0</b><span class="muted">गलत</span></div>
-    <div class="stat"><b id="percent">0%</b><span class="muted">प्रतिशत</span></div>
-  </div>
-  <h2>उत्तर की समीक्षा</h2>
-  <div id="review"></div>
-  <button class="primary" style="width:100%;margin-top:16px" onclick="goHome()">फिर से अभ्यास करें</button>
+<section id="daily">
+ <div class="section-title"><div><h2>🌟 आज का विचार</h2><p>हर दिन एक नई शुरुआत है।</p></div><button class="btn secondary small" onclick="newDaily()">दूसरा विचार ↻</button></div>
+ <div class="daily"><div><small>GAURAV MOTIVATIONS • DAILY INSPIRATION</small><blockquote id="dailyText">सफलता एक दिन में नहीं मिलती, लेकिन हर दिन की मेहनत उसे करीब लाती है।</blockquote><small id="dailyNum">आज का संदेश</small></div><button class="btn" onclick="copyText(document.getElementById('dailyText').innerText)">कॉपी करें</button></div>
 </section>
-<footer>© <span id="year"></span> Gaurav AI GK GS Quiz • अभ्यास ही सफलता की कुंजी है</footer>
+<section id="quotes">
+ <div class="section-title"><div><h2>🔥 500 Motivation विचार</h2><p>पढ़ें, सेव करें और अपने दोस्तों के साथ शेयर करें।</p></div><span id="count" style="color:var(--gold);font-weight:800">500 विचार</span></div>
+ <div class="controls"><input class="search" id="search" placeholder="अपना विचार खोजें..." oninput="render()"><button class="btn secondary" onclick="showFavorites()">❤️ पसंदीदा</button><button class="btn secondary" onclick="showAll()">सभी विचार</button></div>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="grid"></div>
+</section>
+<section id="about" class="panel" style="margin-top:30px"><h2>✨ Gaurav Motivations के बारे में</h2><p class="about">यह वेबसाइट आपको हर दिन सकारात्मक सोच, आत्मविश्वास, अनुशासन और मेहनत की प्रेरणा देने के लिए बनाई गई है। याद रखें—दूसरों से मुकाबला करने से बेहतर है कि आप कल के अपने आप से बेहतर बनें। अपने लक्ष्य पर ध्यान दें और लगातार आगे बढ़ते रहें।</p></section>
 </main>
+<footer class="footer">© 2026 <b>GAURAV MOTIVATIONS</b> • Dream Big, Achieve More<br>सकारात्मक सोचें • मेहनत करें • आगे बढ़ें 🙌</footer>
+<div class="toast" id="toast">कॉपी हो गया! 🙌</div>
 <script>
-// नया प्रश्न जोड़ने का फॉर्मेट:
-// {category:"इतिहास", q:"प्रश्न?", options:["विकल्प A","विकल्प B","विकल्प C","विकल्प D"], answer:0, explanation:"सही उत्तर का छोटा कारण।"}
-
-const QUESTIONS = [
-{category:"इतिहास",q:"भारत का प्रथम स्वतंत्रता संग्राम किस वर्ष हुआ?",options:["1757","1857","1885","1942"],answer:1,explanation:"1857 में व्यापक विद्रोह हुआ, जिसे प्रथम स्वतंत्रता संग्राम कहा जाता है।"},
-{category:"इतिहास",q:"भारतीय राष्ट्रीय कांग्रेस की स्थापना किस वर्ष हुई?",options:["1885","1905","1919","1920"],answer:0,explanation:"भारतीय राष्ट्रीय कांग्रेस की स्थापना 1885 में हुई थी।"},
-{category:"इतिहास",q:"सम्राट अशोक किस वंश से संबंधित थे?",options:["गुप्त","मौर्य","कुषाण","चोल"],answer:1,explanation:"अशोक मौर्य वंश के प्रमुख सम्राट थे।"},
-{category:"इतिहास",q:"दांडी मार्च किस आंदोलन से संबंधित था?",options:["भारत छोड़ो","असहयोग","नमक सत्याग्रह","स्वदेशी"],answer:2,explanation:"1930 का दांडी मार्च नमक कानून के विरोध में नमक सत्याग्रह का हिस्सा था।"},
-{category:"इतिहास",q:"‘गीतांजलि’ के लेखक कौन हैं?",options:["बंकिमचंद्र चट्टोपाध्याय","रवीन्द्रनाथ टैगोर","मुंशी प्रेमचंद","सरोजिनी नायडू"],answer:1,explanation:"‘गीतांजलि’ रवीन्द्रनाथ टैगोर की प्रसिद्ध कृति है।"},
-{category:"भूगोल",q:"भारत की सबसे लंबी नदी कौन-सी है जो पूरी तरह भारत में बहती है?",options:["गंगा","गोदावरी","ब्रह्मपुत्र","नर्मदा"],answer:1,explanation:"गोदावरी भारत में पूरी तरह बहने वाली सबसे लंबी नदी है।"},
-{category:"भूगोल",q:"भारत का मानक समय किस देशांतर पर आधारित है?",options:["68°7′ पूर्व","75° पूर्व","82°30′ पूर्व","90° पूर्व"],answer:2,explanation:"भारत का मानक समय 82°30′ पूर्व देशांतर पर आधारित है।"},
-{category:"भूगोल",q:"काजीरंगा राष्ट्रीय उद्यान किस राज्य में है?",options:["असम","गुजरात","राजस्थान","केरल"],answer:0,explanation:"काजीरंगा राष्ट्रीय उद्यान असम में स्थित है।"},
-{category:"भूगोल",q:"भारत में सबसे अधिक वर्षा वाला स्थान मौसिनराम किस राज्य में है?",options:["मेघालय","सिक्किम","असम","त्रिपुरा"],answer:0,explanation:"मौसिनराम मेघालय के पूर्वी खासी हिल्स क्षेत्र में है।"},
-{category:"भूगोल",q:"थार मरुस्थल मुख्यतः किस राज्य में स्थित है?",options:["मध्य प्रदेश","राजस्थान","हरियाणा","पंजाब"],answer:1,explanation:"थार मरुस्थल का अधिकांश भाग राजस्थान में है।"},
-{category:"संविधान",q:"भारतीय संविधान कब लागू हुआ?",options:["15 अगस्त 1947","26 नवंबर 1949","26 जनवरी 1950","2 अक्टूबर 1950"],answer:2,explanation:"भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।"},
-{category:"संविधान",q:"संविधान सभा की प्रारूप समिति के अध्यक्ष कौन थे?",options:["डॉ. राजेंद्र प्रसाद","डॉ. बी.आर. आंबेडकर","जवाहरलाल नेहरू","सरदार पटेल"],answer:1,explanation:"प्रारूप समिति के अध्यक्ष डॉ. भीमराव आंबेडकर थे।"},
-{category:"संविधान",q:"मौलिक अधिकार संविधान के किस भाग में हैं?",options:["भाग I","भाग II","भाग III","भाग IV"],answer:2,explanation:"मौलिक अधिकार संविधान के भाग III में दिए गए हैं।"},
-{category:"संविधान",q:"भारत में राष्ट्रपति का कार्यकाल कितने वर्ष का होता है?",options:["4 वर्ष","5 वर्ष","6 वर्ष","7 वर्ष"],answer:1,explanation:"राष्ट्रपति का सामान्य कार्यकाल पाँच वर्ष होता है।"},
-{category:"संविधान",q:"लोकसभा का सामान्य कार्यकाल कितना होता है?",options:["4 वर्ष","5 वर्ष","6 वर्ष","स्थायी"],answer:1,explanation:"लोकसभा का सामान्य कार्यकाल पाँच वर्ष है, जब तक पहले भंग न हो।"},
-{category:"विज्ञान",q:"मानव शरीर में रक्त को छानने का मुख्य कार्य कौन करता है?",options:["हृदय","फेफड़े","गुर्दे","आमाशय"],answer:2,explanation:"गुर्दे रक्त से अपशिष्ट पदार्थ छानकर मूत्र बनाते हैं।"},
-{category:"विज्ञान",q:"पानी का रासायनिक सूत्र क्या है?",options:["CO₂","H₂O","O₂","NaCl"],answer:1,explanation:"पानी के एक अणु में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होता है।"},
-{category:"विज्ञान",q:"प्रकाश संश्लेषण में पौधे मुख्यतः कौन-सी गैस ग्रहण करते हैं?",options:["ऑक्सीजन","नाइट्रोजन","कार्बन डाइऑक्साइड","हाइड्रोजन"],answer:2,explanation:"प्रकाश संश्लेषण के दौरान पौधे कार्बन डाइऑक्साइड ग्रहण करते हैं।"},
-{category:"विज्ञान",q:"विटामिन C की कमी से कौन-सा रोग होता है?",options:["रिकेट्स","स्कर्वी","बेरी-बेरी","रतौंधी"],answer:1,explanation:"विटामिन C की कमी से स्कर्वी रोग होता है।"},
-{category:"विज्ञान",q:"बल की SI इकाई क्या है?",options:["जूल","वाट","न्यूटन","पास्कल"],answer:2,explanation:"बल की SI इकाई न्यूटन है।"},
-{category:"खेल",q:"ओलंपिक ध्वज में कितने छल्ले होते हैं?",options:["चार","पाँच","छह","सात"],answer:1,explanation:"ओलंपिक ध्वज पर पाँच जुड़े हुए छल्ले होते हैं।"},
-{category:"खेल",q:"क्रिकेट में एक ओवर में कितनी वैध गेंदें होती हैं?",options:["5","6","8","10"],answer:1,explanation:"मानक क्रिकेट में एक ओवर में छह वैध गेंदें होती हैं।"},
-{category:"खेल",q:"फीफा विश्व कप किस खेल से संबंधित है?",options:["हॉकी","क्रिकेट","फुटबॉल","टेनिस"],answer:2,explanation:"फीफा विश्व कप फुटबॉल की अंतरराष्ट्रीय प्रतियोगिता है।"},
-{category:"कंप्यूटर",q:"CPU का पूरा नाम क्या है?",options:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],answer:0,explanation:"CPU का पूरा नाम Central Processing Unit है।"},
-{category:"कंप्यूटर",q:"कंप्यूटर में डेटा की सबसे छोटी इकाई क्या है?",options:["बाइट","बिट","किलोबाइट","मेगाबाइट"],answer:1,explanation:"बिट कंप्यूटर डेटा की सबसे छोटी इकाई है।"},
-{category:"कंप्यूटर",q:"WWW का पूरा नाम क्या है?",options:["World Wide Web","World Web Window","Wide World Work","Web World W
+const openers = [
+"सपनों को सच करने की शुरुआत","हर बड़ी सफलता के पीछे","मुश्किल रास्ते अक्सर","जो इंसान खुद पर भरोसा रखता है","आज का छोटा प्रयास","हार से डरने के बजाय","समय की कद्र करने वाला इंसान","अनुशासन वह ताकत है","मेहनत कभी बेकार नहीं जाती","अपने लक्ष्य को याद रखकर","जब इरादे मजबूत हों","सीखते रहने वाला इंसान","सही दिशा में उठाया गया कदम","आत्मविश्वास के साथ बढ़ाया कदम","धैर्य रखने वाला व्यक्ति","हर सुबह अपने आप से किया वादा","सफलता पाने के लिए","जो अपनी गलतियों से सीखता है","बदलाव की पहली सीढ़ी","अपने डर से आगे बढ़ना","लगातार कोशिश करने वाला इंसान","ज्ञान और मेहनत का मेल","छोटी जीत का जश्न मनाना","दूसरों की सफलता से प्रेरणा लेना","अपने समय का सही उपयोग","अच्छी आदतों का निर्माण","मुश्किल समय में धैर्य रखना","खुद को बेहतर बनाने की चाह","सकारात्मक सोच के साथ","लक्ष्य पर ध्यान बनाए रखना","एकाग्रता से किया काम","सच्ची लगन के साथ","हर असफल कोशिश","जो बहाने छोड़कर काम शुरू करता है","अपने फैसलों की जिम्मेदारी लेना","कठिन परिश्रम का रास्ता","सीखने की इच्छा","खुद की क्षमता पर विश्वास","रोज थोड़ा आगे बढ़ना","सफलता की असली पहचान","समस्या को अवसर मानना","अपने सपनों के लिए समय निकालना","शांत मन से लिया फैसला","अच्छे विचारों को अपनाना","अपने लक्ष्य को छोटे हिस्सों में बाँटना","दृढ़ निश्चय के साथ","खुद से किया गया वादा","लगातार अभ्यास करना","मुश्किलों का सामना करना","ईमानदारी से की गई मेहनत"
+];
+const endings = [
+"एक सही कदम से शुरू होती है।","आपको मंजिल के थोड़ा और करीब ले जाती है।","आपकी असली ताकत बन जाती है।","आपको पहले से ज्यादा मजबूत बनाती है।","भविष्य को बेहतर बनाने का मौका है।","आपकी पहचान को नई ऊँचाई देता है।","धीरे-धीरे बड़े परिणाम लाता है।","किसी भी मुश्किल को आसान बना सकता है।","आपके आत्मविश्वास को बढ़ाता है।","आपको अपनी मंजिल तक पहुँचाता है।","सफलता की नींव तैयार करता है।","आपके सपनों को दिशा देता है।","जीत की संभावना बढ़ा देता है।","आपको भीड़ से अलग बनाता है।","आपकी सोच को नई उड़ान देता है।","हर दिन आपको बेहतर बनाता है।","आपके अंदर छिपी ताकत जगाता है।","लंबे सफर को आसान बनाता है।","आपके कल को आज से बेहतर करता है।","यही आदत आपको आगे ले जाती है।"
+];
+const categories=["आत्मविश्वास","मेहनत","सफलता","अनुशासन","सकारात्मक सोच"];
+const quotes=[];
+openers.forEach((a,i)=>endings.forEach((b,j)=>quotes.push({text:a+" "+b,cat:categories[(i+j)%categories.length]})));
+let currentCategory="सभी",favorites=JSON.parse(localStorage.getItem("gauravFavs")||"[]"),favoritesOnly=false;
+const grid=document.getElementById("grid");
+function buildFilters(){document.getElementById("filters").innerHTML=["सभी",...categories].map(c=>`<button class="chip ${c===currentCategory?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("")}
+function setCategory(c){currentCategory=c;favoritesOnly=false;buildFilters();render()}
+function showFavorites(){favoritesOnly=true;currentCategory="सभी";buildFilters();render()}
+function showAll(){favoritesOnly=false;currentCategory="सभी";document.getElementById("search").value="";buildFilters();render()}
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const items=quotes.map((x,i)=>({...x,id:i+1})).filter(x=>(currentCategory==="सभी"||x.cat===currentCategory)&&(!favoritesOnly||favorites.includes(x.id))&&(!q||x.text.toLowerCase().includes(q)||x.cat.toLowerCase().includes(q)));
+ document.getElementById("count").textContent=`${items.length} विचार`;
+ grid.innerHTML=items.length?items.map(x=>`<article class="quote"><div class="quote-top"><span>${x.cat}</span><span>#${x.id}</span></div><p>${x.text}</p><div class="quote-actions"><button class="iconbtn" onclick="copyText(${JSON.stringify(x.text).replace(/'/g,"&#39;")})">📋 Copy</button><button class="iconbtn" onclick="shareText(${JSON.stringify(x.text).replace(/'/g,"&#39;")})">↗ Share</button><button class="iconbtn" onclick="toggleFav(${x.id})">${favorites.includes(x.id)?"❤️ Saved":"♡ Save"}</button></div></article>`).join(""):'<div class="empty">यहाँ कोई विचार नहीं मिला। दूसरा शब्द खोजें।</div>';
+}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("gauravFavs",JSON.stringify(favorites));render()}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(toast)}else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast()}}
+function shareText(t){if(navigator.share){navigator.share({title:"Gaurav Motivations",text:t}).catch(()=>{})}else copyText(t)}
+function toast(){const t=document.getElementById("toast");t.style.display="block";setTimeout(()=>t.style.display="none",1600)}
+function newDaily(){const i=Math.floor(Math.random()*quotes.length);document.getElementById("dailyText").textContent=quotes[i].text;document.getElementById("dailyNum").textContent=`विचार #${i+1} • ${quotes[i].cat}`}
+buildFilters();render();
+</script>
+</body>
+</html>
